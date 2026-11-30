@@ -13,7 +13,8 @@ export const DEFAULT_LIST = (function () {
     'Other Provisions': [
       'Dhal', ['Kadala dhal', 'Jumbo'], 'Grams', 'Kawpea (brown/white)',
       'Green grams', 'Ulundu', ['Soya meat', 'Lanka Soy'], ['Papadam', 'Elephant'],
-      ['Macaroni', 'Milan'], ['Noodles', 'Prima'], 'Maggie', ['Green peas', 'Mogrills']
+      ['Macaroni', 'Milan'], ['Noodles', 'Prima'], 'Maggie',
+      'Onions', 'Potatoes', 'Ginger', 'Garlic'
     ],
     'Breakfast, Tea & Snacks': [
       ['Tea leaves', 'Watawala'], ['Coffee', 'Lion'], ['Milk Powder', 'Ratthi'],
@@ -45,9 +46,9 @@ export const DEFAULT_LIST = (function () {
       'Ice cream'
     ],
     'Vegetables': [
-      'Onions', 'Potatoes', 'Ginger', 'Garlic', 'Tomatoes', 'Lime', 'Chillies',
-      'Coconuts', 'Carrot', 'Beetroot', 'Winged bean (Dambala)',
-      ['Mushroom', 'Sanduni'], 'Gotukola'
+      'Tomatoes', 'Lime', 'Chillies', 'Coconuts', 'Carrot', 'Beetroot',
+      'Winged bean (Dambala)', ['Mushroom', 'Sanduni'], 'Gotukola',
+      ['Green peas', 'Mogrills']
     ],
     'Baking Needs': [
       'Colouring', ['Vanilla essence', 'Delmege'], 'Glycerin', 'Gelatin',
