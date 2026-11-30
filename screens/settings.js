@@ -1,5 +1,5 @@
 // Settings: name, theme, custom items (add/edit/delete/reset).
-import { $, el, toast } from '../dom.js';
+import { $, el, toast, fmtQty } from '../dom.js';
 import { getMasterList, itemKey, applyTheme } from '../state.js';
 import { navigate, setScreen } from '../router.js';
 import { Storage } from '../storage.js';
@@ -146,7 +146,7 @@ function itemLine(item, catOptions) {
   function viewMode() {
     line.classList.remove('editing');
     line.innerHTML = '';
-    const detail = [item.brand, item.quantity ? item.quantity + (item.unit ? ' ' + item.unit : '') : ''].filter(Boolean).join(' · ');
+    const detail = [item.brand, fmtQty(item.quantity, item.unit)].filter(Boolean).join(' · ');
     line.appendChild(el('div', { class: 'il-main' }, [
       el('div', { class: 'il-name', text: item.item }),
       el('div', { class: 'il-detail muted', text: detail })

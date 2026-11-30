@@ -57,3 +57,15 @@ export function fmtDate(d) {
 export function plural(n, singular, pluralForm) {
   return n + ' ' + (n === 1 ? singular : (pluralForm || singular + 's'));
 }
+
+// Render a quantity + unit for display. People often enter a *count* in the
+// quantity field and a *pack size* in the unit field (e.g. 4 × "400g"), which
+// would otherwise read ambiguously as "4 400g". When the unit encodes a size
+// (contains a digit) we join with "×"; a bare unit like "kg" stays "2 kg".
+export function fmtQty(quantity, unit) {
+  const q = (quantity == null ? '' : String(quantity)).trim();
+  const u = (unit == null ? '' : String(unit)).trim();
+  if (!q) return u;          // size only, or nothing
+  if (!u) return q;          // count only
+  return /\d/.test(u) ? q + ' × ' + u : q + ' ' + u;
+}
