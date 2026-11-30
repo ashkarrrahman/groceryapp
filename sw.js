@@ -1,8 +1,6 @@
 // Service worker:
 //  - App shell (HTML/CSS/JS/icons): stale-while-revalidate.
-//  - Google Sheet CSV: network-first with cache fallback (app also keeps a
-//    localStorage copy; a bad/empty response never overwrites a good cache).
-const CACHE_NAME = 'grocery-v2';
+const CACHE_NAME = 'grocery-v4';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -14,8 +12,9 @@ const STATIC_ASSETS = [
   './state.js',
   './dom.js',
   './data.js',
+  './keys.js',
+  './ui.js',
   './storage.js',
-  './sheets.js',
   './session.js',
   './share.js',
   './screens/home.js',
@@ -44,34 +43,10 @@ self.addEventListener('activate', e => {
   );
 });
 
-function isSheet(url) {
-  return url.hostname.includes('docs.google.com') || url.hostname.includes('googleusercontent.com');
-}
-
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-
-  // Network-first for the Google Sheet CSV. On failure, fall back to any cached
-  // copy. We only cache responses that look like a real CSV body (not HTML/empty).
-  if (isSheet(url)) {
-    e.respondWith(
-      fetch(req).then(resp => {
-        if (resp && resp.ok) {
-          const copy = resp.clone();
-          copy.text().then(body => {
-            const looksHtml = /^\s*</.test(body);
-            if (body && body.trim() && !looksHtml) {
-              caches.open(CACHE_NAME).then(c => c.put(req, resp.clone()));
-            }
-          });
-        }
-        return resp;
-      }).catch(() => caches.match(req))
-    );
-    return;
-  }
 
   // Stale-while-revalidate for the app shell.
   e.respondWith(

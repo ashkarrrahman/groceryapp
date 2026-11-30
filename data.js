@@ -1,39 +1,50 @@
-// Default seed list used before the user connects a Google Sheet.
+// Built-in grocery list — the app's single source of items.
 // Each item: { category, item, brand, quantity, unit }
+// Categories use Sri Lankan / UK English grocery terms; each holds 10–15 items.
 export const DEFAULT_LIST = (function () {
   const groups = {
-    'Pantry & Dry Goods': [
-      'Rice', 'Flour', 'Rice flour', 'Rathi/Anchor flour', 'Atta flour', 'Kadala flour',
-      'White raw rice', 'Sugar', 'Salt', 'Macaroni', 'Noodles', 'Maggie', 'Dhal',
-      'Kadala dhal', 'Grams', 'Kaupre (brown/white)', 'Green grams', 'Ulundu', 'Rava/Sago',
-      'Papadam', 'Bread crumbs', 'Yeast', 'Samaposha', 'Soya meat'
+    'Core Provisions': [
+      'Rice', 'White raw rice', 'Flour', 'Rice flour', 'Atta flour',
+      'Kadala flour', 'Sugar'
     ],
-    'Spices, Oils & Condiments': [
-      'Salt powder', 'Pepper powder', 'Curry powder', 'Turmeric', 'Cardamom', 'Cinnamon',
-      'Mustard powder/paste', 'Cloves', 'Tamarind', 'Goraka', 'Sesame seeds',
-      'Maldive fish powder', 'Dhil seeds', 'Red chillies', 'Chillie pieces', 'Coconut oil',
-      'Vegetable oil', 'Olive oil', 'Ghee', 'Astra', 'Pastry margarine',
-      'Coconut milk powder', 'Mayonnaise', 'Soya sauce', 'Sauce', 'Tea leaves'
+    'Other Provisions': [
+      'Dhal', 'Kadala dhal', 'Grams', 'Kawpea (brown/white)', 'Green grams',
+      'Ulundu', 'Papadam', 'Macaroni', 'Noodles', 'Maggie', 'Tea leaves',
+      'Biscuits', 'Jaggery', 'Karupathi', 'Kithul paani', 'Rathi/Anchor flour',
+      'Rava/Sago', 'Bread crumbs', 'Yeast', 'Samaposha', 'Soya meat', 'Salt'
     ],
-    'Meat, Seafood & Dairy': [
-      'Sprats', 'Karuvaadu', 'Isso', 'Beef', 'Chicken', 'Sausages', 'Fish', 'Salmon',
-      'Eggs', 'Fresh milk', 'Curd/Yogurt', 'Cheese', 'Ice cream'
+    'Spices & Masala': [
+      'Salt powder', 'Pepper powder', 'Curry powder', 'Turmeric', 'Cardamom',
+      'Cinnamon', 'Cloves', 'Mustard powder/paste', 'Sesame seeds', 'Dhil seeds',
+      'Red chillies', 'Chillie pieces', 'Maldive fish powder', 'Tamarind', 'Goraka'
     ],
-    'Produce & Fruits': [
-      'Onions', 'Potatoes', 'Ginger', 'Garlic', 'Tomatoes', 'Lime', 'Chillies', 'Coconuts'
+    'Oils, Ghee & Sauces': [
+      'Coconut oil', 'Vegetable oil', 'Olive oil', 'Ghee', 'Astra',
+      'Pastry margarine', 'Mayonnaise', 'Soya sauce', 'Sauce', 'Coconut milk powder'
     ],
-    'Dessert & Baking': [
-      'Colouring', 'Vanilla essence', 'Glycerin', 'Gelatin', 'Jelly', 'Chocolate powder',
-      'Cooking chocolate', 'China grass', 'Corn flour', 'Custard powder', 'Choco syrup',
-      'Biscuits', 'Dates', 'Cup cake moulds', 'Chocolate chips', 'Vermicelles',
-      'Candied peel', 'Jaggery', 'Karupathi', 'Baking powder', 'Kithul paani'
+    'Meat, Fish & Dairy': [
+      'Sprats', 'Karuvaadu', 'Isso', 'Beef', 'Chicken', 'Sausages', 'Fish',
+      'Salmon', 'Eggs', 'Fresh milk', 'Curd/Yogurt', 'Cheese', 'Ice cream'
     ],
-    'Household & Personal Care': [
-      'Sponge', 'Harpic', 'Shampoo', 'Lysol', 'Surf Excel', 'Glass cleaner', 'Pynol',
-      'Vim soap', 'Vim liquid', 'Hand wash', 'Baby soap', 'Toothbrush', 'Toothpaste',
-      'Match box', 'Toilet seat sanitizer', 'Dettol', 'Paper rolls', 'Tissue papers',
-      'Lunch sheets', 'Garbage bags', 'Scrubs', 'Batteries', 'Sunlight powder', 'Cream',
-      'Cologne', 'Deodorant', 'Body spray'
+    'Vegetables & Fruit': [
+      'Onions', 'Potatoes', 'Ginger', 'Garlic', 'Tomatoes', 'Lime', 'Chillies',
+      'Coconuts', 'Dates', 'Candied peel'
+    ],
+    'Baking Needs': [
+      'Colouring', 'Vanilla essence', 'Glycerin', 'Gelatin', 'Jelly',
+      'Chocolate powder', 'Cooking chocolate', 'China grass', 'Corn flour',
+      'Custard powder', 'Choco syrup', 'Cup cake moulds', 'Chocolate chips',
+      'Vermicelles', 'Baking powder'
+    ],
+    'Cleaning': [
+      'Harpic', 'Lysol', 'Surf Excel', 'Glass cleaner', 'Pynol', 'Vim soap',
+      'Vim liquid', 'Dettol', 'Sunlight powder', 'Sponge', 'Scrubs',
+      'Toilet seat sanitizer', 'Garbage bags'
+    ],
+    'Toiletries & Household': [
+      'Shampoo', 'Hand wash', 'Baby soap', 'Toothbrush', 'Toothpaste', 'Cream',
+      'Cologne', 'Deodorant', 'Body spray', 'Paper rolls', 'Tissue papers',
+      'Lunch sheets', 'Match box', 'Batteries'
     ],
     'Pharmacy': [
       'Panadol', 'Vitamin C', 'Samahan', 'Paspanguwa', 'Asamodaram', 'Batu thel',

@@ -1,9 +1,8 @@
-// Settings: name, sheet URL, theme, custom items (add/delete/reset), clear cache.
+// Settings: name, theme, custom items (add/edit/delete/reset).
 import { $, el, toast } from '../dom.js';
-import { App, getMasterList, itemKey, applyTheme, refreshFromSheet } from '../state.js';
+import { getMasterList, itemKey, applyTheme } from '../state.js';
 import { navigate, setScreen } from '../router.js';
 import { Storage } from '../storage.js';
-import { Sheets } from '../sheets.js';
 import { Session } from '../session.js';
 
 let itemFilter = ''; // current search term for the items list
@@ -27,21 +26,6 @@ export function showSettings() {
       onBlur: e => Storage.saveSettings({ userName: e.target.value.trim() }) })
   ]));
 
-  // Sheet URL.
-  const urlInput = el('input', { type: 'url', id: 'set-url', value: settings.sheetUrl || '', placeholder: 'https://docs.google.com/spreadsheets/...' });
-  screen.appendChild(el('div', { class: 'settings-section' }, [
-    el('label', { class: 'field-label', text: 'Google Sheet URL', for: 'set-url', style: 'display:block;text-transform:uppercase;color:var(--primary);font-size:11px;font-weight:600;letter-spacing:.06em;margin-bottom:6px' }),
-    el('div', { class: 'paste-row' }, [
-      urlInput,
-      el('button', { class: 'btn-ghost', text: 'Paste', onClick: async () => {
-        try { const t = await navigator.clipboard.readText(); urlInput.value = t.trim(); }
-        catch (e) { toast('Clipboard not available — paste manually'); }
-      } })
-    ]),
-    el('button', { class: 'btn-ghost', id: 'test-btn', style: 'width:100%;margin-top:10px', text: 'Test connection', onClick: testConnection }),
-    el('div', { class: 'test-result', id: 'test-result' })
-  ]));
-
   // Theme.
   const themes = [['purple', '#534AB7'], ['green', '#1D9E75'], ['blue', '#2F6FED'], ['amber', '#BA7517']];
   const themeRow = el('div', { class: 'theme-row' });
@@ -62,30 +46,13 @@ export function showSettings() {
     themeRow
   ]));
 
-  // Save button — its real job is applying the sheet URL and re-fetching.
-  // Name, theme and item edits already save automatically.
-  screen.appendChild(el('button', { class: 'btn-primary', text: 'Save sheet URL & refresh', onClick: () => {
-    Storage.saveSettings({ userName: $('#set-name').value.trim(), sheetUrl: $('#set-url').value.trim() });
-    toast('Settings saved');
-    refreshFromSheet({ toast: false }).then(() => navigate('/'));
-  } }));
   screen.appendChild(el('div', { class: 'muted', style: 'font-size:12px;margin:8px 0 22px;text-align:center', text: 'Your name, theme and item edits save automatically.' }));
 
   // Custom items management.
   screen.appendChild(el('div', { class: 'settings-section', id: 'items-section' }));
   renderItemsSection();
 
-  // Clear cache.
-  screen.appendChild(el('div', { class: 'settings-section' }, [
-    el('button', { class: 'btn-ghost', style: 'width:100%', html: '<span class="danger-text">Clear cached data</span>', onClick: () => {
-      Storage.clearCache();
-      App.list = null;
-      toast('Cached list cleared');
-      showSettings();
-    } })
-  ]));
-
-  screen.appendChild(el('div', { class: 'muted', style: 'text-align:center', text: 'My Grocery List · v1.2' }));
+  screen.appendChild(el('div', { class: 'muted', style: 'text-align:center', text: 'My Grocery List · v1.3' }));
 }
 
 function renderItemsSection() {
@@ -125,8 +92,8 @@ function renderItemsSection() {
     Storage.addCustomItem(item);
     toast('Added ' + name);
     nameInput.value = ''; brandInput.value = ''; qtyInput.value = ''; unitInput.value = '';
-    App.list = App.list; // unchanged; master list recomputes
-    renderItemsSection();
+    renderItemsSection(); // master list recomputes from storage
+
   }
 
   wrap.appendChild(el('div', { class: 'add-item-form' }, [
@@ -161,16 +128,16 @@ function renderItemsSection() {
   paint();
 
   // Reset customisations.
-  wrap.appendChild(el('button', { class: 'btn-ghost', style: 'width:100%;margin-top:12px', text: 'Reset to sheet defaults', onClick: () => {
+  wrap.appendChild(el('button', { class: 'btn-ghost', style: 'width:100%;margin-top:12px', text: 'Reset to defaults', onClick: () => {
     if (!confirm('Remove all your added items and restore deleted ones?')) return;
     Storage.resetCustomisations();
-    toast('Restored sheet defaults');
+    toast('Restored default list');
     renderItemsSection();
   } }));
 }
 
 // A single item row that flips between a view and a full inline editor
-// (name, category, brand, quantity, unit). Edits to sheet items are stored as
+// (name, category, brand, quantity, unit). Edits to built-in items are stored as
 // custom overrides; edits to custom items update them in place.
 function itemLine(item, catOptions) {
   const line = el('div', { class: 'item-line' });
@@ -224,7 +191,7 @@ function itemLine(item, catOptions) {
 }
 
 // Persist an edit to an item. Stored as a custom item keyed by its (possibly
-// new) stable key, which overrides the sheet version at render time.
+// new) stable key, which overrides the built-in version at render time.
 function saveEdit(original, values) {
   const updated = {
     category: values.category,
@@ -233,7 +200,7 @@ function saveEdit(original, values) {
     quantity: values.quantity,
     unit: values.unit
   };
-  if (original.id) updated.id = original.id; // keep stable sheet id if present
+  if (original.id) updated.id = original.id; // keep stable id if present
   const newKey = itemKey(updated);
   updated.key = newKey;
   const oldKey = original.key;
@@ -241,24 +208,9 @@ function saveEdit(original, values) {
   // Avoid duplicate custom entries for either key.
   Storage.removeCustomItem(oldKey);
   Storage.removeCustomItem(newKey);
-  // Renamed/recategorised a sheet item → hide the original so it can't reappear.
+  // Renamed/recategorised a built-in item → hide the original so it can't reappear.
   if (!original.custom && newKey !== oldKey) Storage.addDeletedItem(oldKey);
   // Make sure the resulting key isn't being hidden.
   Storage.removeDeletedItem(newKey);
   Storage.addCustomItem(updated);
-}
-
-async function testConnection() {
-  const res = $('#test-result');
-  const url = $('#set-url').value.trim();
-  if (!url) { res.className = 'test-result err'; res.textContent = 'Enter a sheet URL first.'; return; }
-  res.className = 'test-result'; res.innerHTML = '<span class="spinner"></span> Testing...';
-  try {
-    const data = await Sheets.fetchSheetData(url);
-    res.className = 'test-result ok';
-    res.textContent = '✓ Connected · ' + data.length + ' items found';
-  } catch (e) {
-    res.className = 'test-result err';
-    res.textContent = '✗ ' + e.message;
-  }
 }

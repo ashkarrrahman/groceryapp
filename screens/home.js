@@ -1,10 +1,11 @@
 // Welcome screen, onboarding, and session start.
 import { $, el, toast, fmtDate } from '../dom.js';
-import { App, ensureList, getMasterList, refreshFromSheet } from '../state.js';
+import { App, ensureList, getMasterList } from '../state.js';
 import { navigate, setScreen } from '../router.js';
 import { Storage } from '../storage.js';
 import { Session } from '../session.js';
 import { Share } from '../share.js';
+import { STATUS } from '../keys.js';
 
 export function showWelcome() {
   const screen = setScreen('screen-welcome');
@@ -32,32 +33,9 @@ export function showWelcome() {
     el('div', { class: 'date', text: fmtDate(new Date()) })
   ]));
 
-  if (settings.sheetUrl) {
-    const lf = settings.lastFetched ? new Date(settings.lastFetched).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : null;
-    const sub = (App.offline ? 'Cached' : 'Connected') + ' · ' + list.length + ' items' + (lf ? ' · ' + lf : '');
-    screen.appendChild(el('div', { class: 'chip-card' }, [
-      el('div', { class: 'chip-icon', html: '\u{1F4CA}' }),
-      el('div', { class: 'chip-body' }, [
-        el('div', { class: 'chip-title', text: 'Google Sheet' }),
-        el('div', { class: 'chip-sub', html: (App.offline ? '' : '✓ ') + sub })
-      ]),
-      el('button', { class: 'icon-btn', id: 'refresh-btn', 'aria-label': 'Refresh list', html: '↺',
-        onClick: function () { this.innerHTML = '<span class="spinner"></span>'; refreshFromSheet({ toast: true }); } })
-    ]));
-  } else {
-    screen.appendChild(el('div', { class: 'chip-card tappable', onClick: () => navigate('/settings') }, [
-      el('div', { class: 'chip-icon', html: '\u{1F4CA}' }),
-      el('div', { class: 'chip-body' }, [
-        el('div', { class: 'chip-title', text: 'Connect your Google Sheet' }),
-        el('div', { class: 'chip-sub', text: 'Tap to add · using sample list for now' })
-      ]),
-      el('div', { html: '›', style: 'font-size:22px;color:var(--text-muted)' })
-    ]));
-  }
-
   const active = Storage.getActiveSession();
   if (active) {
-    const done = active.items.filter(i => i.status !== 'pending').length;
+    const done = active.items.filter(i => i.status !== STATUS.PENDING).length;
     screen.appendChild(el('div', { class: 'session-card' }, [
       el('div', { class: 'row' }, [
         el('div', {}, [
@@ -96,13 +74,7 @@ export function showWelcome() {
   maybeOnboard();
 }
 
-export async function startSession() {
-  const settings = Storage.getSettings();
-  // Online + sheet connected → pull the latest before starting.
-  if (settings.sheetUrl && navigator.onLine) {
-    toast('Fetching latest list…');
-    await refreshFromSheet({ toast: false });
-  }
+export function startSession() {
   const list = getMasterList();
   if (!list.length) { toast('Your list is empty'); return; }
   App.session = Session.create(list, App.pendingTemplate);
@@ -113,7 +85,7 @@ export async function startSession() {
 
 // ---------- Onboarding ----------
 const ONBOARD_STEPS = [
-  { icon: '\u{1F4CA}', title: 'Connect your sheet', text: 'Add a Google Sheet of your items in Settings — or use the built-in sample list to start right away.' },
+  { icon: '\u{1F4CA}', title: 'Your list is ready', text: 'A ready-made list of your regular items is built in. Add, edit or remove anything in Settings.' },
   { icon: '▶️', title: 'Shop by category', text: 'Walk through one category at a time, tick what you need and set brand & quantity. We remember your choices for next time.' },
   { icon: '\u{1F4F2}', title: 'Share your list', text: 'When you’re done, review and edit the list, then share to WhatsApp or print a clean copy.' }
 ];
