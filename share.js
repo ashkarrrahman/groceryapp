@@ -1,4 +1,5 @@
 // WhatsApp sharing and printing of the final list.
+import { fmtQty } from './dom.js';
 
 function formatDate(dateStr) {
   const d = dateStr ? new Date(dateStr) : new Date();
@@ -13,7 +14,7 @@ function buildText(items, dateStr) {
       currentCat = item.category;
       lines.push('\n*' + currentCat + '*');
     }
-    const qty = item.quantity ? (item.quantity + (item.unit ? ' ' + item.unit : '')) : '';
+    const qty = fmtQty(item.quantity, item.unit);
     const detail = [item.brand, qty].filter(Boolean).join(' · ');
     lines.push('• ' + item.item + (detail ? ' — ' + detail : ''));
   });

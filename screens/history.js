@@ -1,5 +1,5 @@
 // Past sessions, expandable, reusable as a template with per-category multipliers.
-import { $, el, toast, plural } from '../dom.js';
+import { $, el, toast, plural, fmtQty } from '../dom.js';
 import { App } from '../state.js';
 import { navigate, setScreen } from '../router.js';
 import { Storage } from '../storage.js';
@@ -68,7 +68,7 @@ export function showHistory() {
       ]));
 
       visible.filter(i => i.category === cat).forEach(item => {
-        const detail = [item.brand, item.quantity ? item.quantity + (item.unit ? ' ' + item.unit : '') : ''].filter(Boolean).join(' · ') || '—';
+        const detail = [item.brand, fmtQty(item.quantity, item.unit)].filter(Boolean).join(' · ') || '—';
         body.appendChild(el('div', { class: 'summary-item' }, [
           el('div', { class: 'name', text: item.item }),
           el('div', { class: 'detail', text: detail })

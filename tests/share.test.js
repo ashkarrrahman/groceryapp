@@ -43,6 +43,22 @@ describe('Share.buildText', () => {
     expect(text).toContain('• Milk — Amul · 2 L');
   });
 
+  it('joins a count and a sized unit with × (e.g. 4 × 400g)', () => {
+    const items = [
+      { category: 'Pantry', item: 'Milk Powder', brand: 'Rathi', quantity: '4', unit: '400g' }
+    ];
+    const text = Share.buildText(items, '2026-06-03');
+    expect(text).toContain('• Milk Powder — Rathi · 4 × 400g');
+  });
+
+  it('keeps a plain unit without × (e.g. 2 kg)', () => {
+    const items = [
+      { category: 'Pantry', item: 'Rice', brand: '', quantity: '2', unit: 'kg' }
+    ];
+    const text = Share.buildText(items, '2026-06-03');
+    expect(text).toContain('• Rice — 2 kg');
+  });
+
   it('omits the detail suffix when there is no brand/quantity', () => {
     const items = [
       { category: 'Dairy', item: 'Milk', brand: '', quantity: '', unit: '' }

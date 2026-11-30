@@ -1,5 +1,5 @@
 // Review screen: inline-editable items + freeform quick-add, before sharing.
-import { $, el, toast, toastUndo } from '../dom.js';
+import { $, el, toast, toastUndo, fmtQty } from '../dom.js';
 import { App } from '../state.js';
 import { navigate, setScreen } from '../router.js';
 import { Storage } from '../storage.js';
@@ -72,7 +72,7 @@ export function showSummary() {
     function showView() {
       row.classList.remove('editing');
       row.innerHTML = '';
-      const qty = item.quantity ? (item.quantity + (item.unit ? ' ' + item.unit : '')) : '';
+      const qty = fmtQty(item.quantity, item.unit);
       const detail = [item.brand, qty].filter(Boolean).join(' · ');
       row.appendChild(el('div', { class: 'name', text: item.item }));
       row.appendChild(el('div', { class: 'si-right' }, [
