@@ -348,3 +348,11 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); }
 .onboard-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 20px; }
 .onboard-dots .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary-light); }
 .onboard-dots .dot.active { background: var(--primary); }
+
+/* ---------- Inline Lucide icons ---------- */
+.ico { display: inline-flex; align-items: center; justify-content: center; }
+.ico > svg { display: block; }
+/* Icon-only round buttons need to flex-center their SVG */
+.il-edit, .il-del { display: inline-flex; align-items: center; justify-content: center; }
+/* Onboarding step icon: centred and brand-coloured */
+.onboard-card .step-icon { display: flex; align-items: center; justify-content: center; color: var(--primary); }

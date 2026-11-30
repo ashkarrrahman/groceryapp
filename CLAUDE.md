@@ -81,6 +81,7 @@ Names use Sri Lankan / UK English grocery terms.
 | `session.js` | `Session` — building/advancing a shopping session, prefill memory. |
 | `share.js` | `Share` — WhatsApp text, print, date formatting. |
 | `ui.js` | Shared field inputs (brand/qty/unit) builder. |
+| `icons.js` | `icon(name, size)` — inline Lucide SVG icons (zero-dependency). |
 | `dom.js` | `el()` DOM helper, `$`, `toast`, small utils. |
 | `screens/` | One module per screen: `home`, `shop`, `summary`, `settings`, `history`. |
 | `sw.js` | Service worker — app shell cached stale-while-revalidate. Bump `CACHE_NAME` on shipped asset changes. |
@@ -204,6 +205,7 @@ Keep the tree **flat and obvious**. This is a small app — resist premature fol
   session.js          shopping session logic (Session)
   share.js            WhatsApp / print / dates (Share)
   ui.js               shared UI builders (form fields, etc.)
+  icons.js            inline Lucide SVG icons (icon(name, size))
   dom.js              el(), $, toast, small helpers
   sw.js               service worker (app-shell cache)
   style.css           app styles

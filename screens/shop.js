@@ -6,6 +6,7 @@ import { Storage } from '../storage.js';
 import { Session } from '../session.js';
 import { STATUS } from '../keys.js';
 import { fieldInputs } from '../ui.js';
+import { icon } from '../icons.js';
 
 export function showShop() {
   if (!App.session) {
@@ -21,8 +22,8 @@ export function showShop() {
   screen.innerHTML = '';
 
   screen.appendChild(el('div', { class: 'topbar' }, [
-    el('button', { class: 'btn-ghost', style: 'border:none;padding:0 8px', 'aria-label': 'Back', onClick: prevCategory, html: '← Back' }),
-    el('button', { class: 'icon-btn', 'aria-label': 'Pause and save', onClick: () => pauseSession(), html: '⏸' })
+    el('button', { class: 'btn-ghost', style: 'border:none;padding:0 8px', 'aria-label': 'Back', onClick: prevCategory }, [ icon('arrow-left', 18), 'Back' ]),
+    el('button', { class: 'icon-btn', 'aria-label': 'Pause and save', onClick: () => pauseSession() }, [ icon('pause', 20) ])
   ]));
 
   const cats = Session.categoriesOf(session.items);
@@ -100,7 +101,7 @@ function renderCategory(animClass) {
   mount.innerHTML = '';
   const card = el('div', { class: 'item-card ' + animClass });
 
-  const pill = el('div', { class: 'category-pill flash', html: '\u{1F9FA} ' + cat });
+  const pill = el('div', { class: 'category-pill flash' }, [ icon('shopping-bag', 16), el('span', { text: cat }) ]);
   card.appendChild(pill);
   setTimeout(() => pill.classList.remove('flash'), 350);
 
@@ -110,7 +111,7 @@ function renderCategory(animClass) {
 
   const last = session.currentCategory === cats.length - 1;
   card.appendChild(el('div', { class: 'cat-actions' }, [
-    el('button', { class: 'btn-primary', html: last ? 'Finish →' : 'Next category →', onClick: nextCategory }),
+    el('button', { class: 'btn-primary', onClick: nextCategory }, [ last ? 'Finish' : 'Next category', icon('arrow-right', 18) ]),
     el('button', { class: 'btn-ghost skip-cat', text: 'Skip entire category', onClick: skipCategory })
   ]));
 
