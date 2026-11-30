@@ -7,6 +7,7 @@ import { Session } from '../session.js';
 import { Share } from '../share.js';
 import { startSession } from './home.js';
 import { itemKey, STATUS } from '../keys.js';
+import { icon } from '../icons.js';
 
 const MULTIPLIERS = [0.5, 1, 2];
 
@@ -15,7 +16,7 @@ export function showHistory() {
   screen.innerHTML = '';
 
   screen.appendChild(el('div', { class: 'topbar' }, [
-    el('button', { class: 'btn-ghost', style: 'border:none;padding:0 8px', html: '← Back', onClick: () => navigate('/') }),
+    el('button', { class: 'btn-ghost', style: 'border:none;padding:0 8px', 'aria-label': 'Back', onClick: () => navigate('/') }, [ icon('arrow-left', 18), 'Back' ]),
     el('h2', { text: 'History' }),
     el('div', { style: 'width:44px' })
   ]));
@@ -39,7 +40,7 @@ export function showHistory() {
         el('div', { class: 'hc-date', text: Share.formatDate(s.completedAt) }),
         el('div', { class: 'hc-meta', text: plural(s.totalItems, 'item') + ' · ' + plural(s.categories || cats.length, 'category').replace('categorys', 'categories') })
       ]),
-      el('div', { html: '›', style: 'font-size:22px;color:var(--text-muted)' })
+      el('div', { class: 'hc-chevron', style: 'color:var(--text-muted);display:flex' }, [ icon('chevron-right', 22) ])
     ]);
     card.appendChild(head);
 

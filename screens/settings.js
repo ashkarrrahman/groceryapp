@@ -4,6 +4,7 @@ import { getMasterList, itemKey, applyTheme } from '../state.js';
 import { navigate, setScreen } from '../router.js';
 import { Storage } from '../storage.js';
 import { Session } from '../session.js';
+import { icon } from '../icons.js';
 
 let itemFilter = ''; // current search term for the items list
 
@@ -14,7 +15,7 @@ export function showSettings() {
   const settings = Storage.getSettings();
 
   screen.appendChild(el('div', { class: 'topbar' }, [
-    el('button', { class: 'btn-ghost', style: 'border:none;padding:0 8px', html: '← Back', onClick: () => navigate('/') }),
+    el('button', { class: 'btn-ghost', style: 'border:none;padding:0 8px', 'aria-label': 'Back', onClick: () => navigate('/') }, [ icon('arrow-left', 18), 'Back' ]),
     el('h2', { text: 'Settings' }),
     el('div', { style: 'width:44px' })
   ]));
@@ -99,7 +100,7 @@ function renderItemsSection() {
   wrap.appendChild(el('div', { class: 'add-item-form' }, [
     el('div', { class: 'ai-row' }, [ catSelect, nameInput ]),
     el('div', { class: 'ai-row' }, [ brandInput, qtyInput, unitInput ]),
-    el('button', { class: 'btn-ghost ai-add', style: 'width:100%;margin-top:6px', html: '+ Add item', onClick: addItem })
+    el('button', { class: 'btn-ghost ai-add', style: 'width:100%;margin-top:6px', onClick: addItem }, [ icon('plus', 18), 'Add item' ])
   ]));
 
   // Search box (filters the list as you type; survives edits/deletes).
@@ -151,12 +152,12 @@ function itemLine(item, catOptions) {
       el('div', { class: 'il-detail muted', text: detail })
     ]));
     line.appendChild(el('div', { class: 'il-btns' }, [
-      el('button', { class: 'il-edit', 'aria-label': 'Edit ' + item.item, html: '✎', onClick: editMode }),
-      el('button', { class: 'il-del', 'aria-label': 'Delete ' + item.item, html: '×', onClick: () => {
+      el('button', { class: 'il-edit', 'aria-label': 'Edit ' + item.item, onClick: editMode }, [ icon('pencil', 17) ]),
+      el('button', { class: 'il-del', 'aria-label': 'Delete ' + item.item, onClick: () => {
         if (item.custom) Storage.removeCustomItem(item.key);
         else Storage.addDeletedItem(item.key);
         renderItemsSection();
-      } })
+      } }, [ icon('trash', 17) ])
     ]));
   }
 

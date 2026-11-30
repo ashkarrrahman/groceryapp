@@ -7,6 +7,7 @@ import { Session } from '../session.js';
 import { Share } from '../share.js';
 import { STATUS } from '../keys.js';
 import { fieldInputs } from '../ui.js';
+import { icon } from '../icons.js';
 
 export function showSummary() {
   // Allow finishing either the live session or a just-completed one.
@@ -20,7 +21,7 @@ export function showSummary() {
   const dateStr = session._date || Session.todayISO();
 
   screen.appendChild(el('div', { class: 'summary-head' }, [
-    el('div', { class: 'check', html: '✓' }),
+    el('div', { class: 'check' }, [ icon('check', 26) ]),
     el('div', {}, [
       el('h1', { text: 'List ready', style: 'font-size:24px' }),
       el('div', { class: 'muted', id: 'summary-count' })
@@ -55,9 +56,9 @@ export function showSummary() {
     body.appendChild(quickAdd());
 
     body.appendChild(el('div', { class: 'summary-actions' }, [
-      el('button', { class: 'btn-ghost', style: 'width:100%', text: '← Edit list', onClick: editList }),
-      el('button', { class: 'btn-green', html: '\u{1F7E2} Share via WhatsApp', onClick: () => Share.shareList(Session.visibleItems(session.items), dateStr) }),
-      el('button', { class: 'btn-ghost', style: 'width:100%', html: '\u{1F5A8} Print', onClick: () => Share.printList() }),
+      el('button', { class: 'btn-ghost', style: 'width:100%', onClick: editList }, [ icon('arrow-left', 18), 'Edit list' ]),
+      el('button', { class: 'btn-green', onClick: () => Share.shareList(Session.visibleItems(session.items), dateStr) }, [ icon('message-circle', 18), 'Share via WhatsApp' ]),
+      el('button', { class: 'btn-ghost', style: 'width:100%', onClick: () => Share.printList() }, [ icon('printer', 18), 'Print' ]),
       el('button', { class: 'btn-primary', style: 'width:100%', text: 'Done · save to history', onClick: finishAndExit }),
       el('div', { class: 'muted', style: 'font-size:12px;text-align:center', text: 'Sharing or printing won’t end the shop — tap Done to save it to History.' })
     ]));
@@ -76,7 +77,7 @@ export function showSummary() {
       row.appendChild(el('div', { class: 'name', text: item.item }));
       row.appendChild(el('div', { class: 'si-right' }, [
         el('div', { class: 'detail', text: detail || 'Tap to add detail' }),
-        el('span', { class: 'edit-hint', html: '✎', 'aria-hidden': 'true' })
+        el('span', { class: 'edit-hint', 'aria-hidden': 'true' }, [ icon('pencil', 15) ])
       ]));
       row.onclick = showEdit;
     }
@@ -154,7 +155,7 @@ export function showSummary() {
       el('div', { class: 'qa-row' }, [
         nameInput,
         qtyInput,
-        el('button', { class: 'btn-primary qa-add', html: '+', 'aria-label': 'Add item', onClick: add })
+        el('button', { class: 'btn-primary qa-add', 'aria-label': 'Add item', onClick: add }, [ icon('plus', 20) ])
       ])
     ]);
   }

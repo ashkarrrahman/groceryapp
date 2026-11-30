@@ -6,6 +6,7 @@ import { Storage } from '../storage.js';
 import { Session } from '../session.js';
 import { Share } from '../share.js';
 import { STATUS } from '../keys.js';
+import { icon } from '../icons.js';
 
 export function showWelcome() {
   const screen = setScreen('screen-welcome');
@@ -22,8 +23,8 @@ export function showWelcome() {
   screen.appendChild(el('div', { class: 'topbar' }, [
     el('div', {}),
     el('div', { class: 'topbar-actions', style: 'display:flex;gap:4px' }, [
-      el('button', { class: 'icon-btn', 'aria-label': 'History', onClick: () => navigate('/history'), html: '\u{1F551}' }),
-      el('button', { class: 'icon-btn', 'aria-label': 'Settings', onClick: () => navigate('/settings'), html: '⚙️' })
+      el('button', { class: 'icon-btn', 'aria-label': 'History', onClick: () => navigate('/history') }, [ icon('history', 22) ]),
+      el('button', { class: 'icon-btn', 'aria-label': 'Settings', onClick: () => navigate('/settings') }, [ icon('settings', 22) ])
     ])
   ]));
 
@@ -64,7 +65,7 @@ export function showWelcome() {
   const canStart = list.length > 0;
   screen.appendChild(el('div', { class: 'start-wrap' }, [
     el('button', { class: 'start-circle', 'aria-label': 'Start shopping', disabled: canStart ? null : 'disabled', onClick: startSession }, [
-      el('span', { class: 'play', html: '▶' }),
+      el('span', { class: 'play' }, [ icon('play', 30) ]),
       el('span', { text: 'Start' }),
       el('span', { text: 'here' })
     ]),
@@ -85,9 +86,9 @@ export function startSession() {
 
 // ---------- Onboarding ----------
 const ONBOARD_STEPS = [
-  { icon: '\u{1F4CA}', title: 'Your list is ready', text: 'A ready-made list of your regular items is built in. Add, edit or remove anything in Settings.' },
-  { icon: '▶️', title: 'Shop by category', text: 'Walk through one category at a time, tick what you need and set brand & quantity. We remember your choices for next time.' },
-  { icon: '\u{1F4F2}', title: 'Share your list', text: 'When you’re done, review and edit the list, then share to WhatsApp or print a clean copy.' }
+  { icon: 'list-checks', title: 'Your list is ready', text: 'A ready-made list of your regular items is built in. Add, edit or remove anything in Settings.' },
+  { icon: 'shopping-cart', title: 'Shop by category', text: 'Walk through one category at a time, tick what you need and set brand & quantity. We remember your choices for next time.' },
+  { icon: 'share-2', title: 'Share your list', text: 'When you’re done, review and edit the list, then share to WhatsApp or print a clean copy.' }
 ];
 let onboardIdx = 0;
 
@@ -102,7 +103,7 @@ function renderOnboard() {
   const step = ONBOARD_STEPS[onboardIdx];
   const card = $('#onboard-card');
   card.innerHTML = '';
-  card.appendChild(el('div', { class: 'step-icon', html: step.icon }));
+  card.appendChild(el('div', { class: 'step-icon' }, [ icon(step.icon, 44) ]));
   card.appendChild(el('h2', { text: step.title }));
   card.appendChild(el('p', { text: step.text }));
   const dots = el('div', { class: 'onboard-dots' });
