@@ -1,13 +1,13 @@
 // Unit tests for the master-list merge logic in state.js + item identity.
 // Uses the real Storage layer against happy-dom's localStorage and seeds a
-// controlled cached list (so the merge doesn't pull in the 130-item seed).
+// controlled list into App.list (so the merge doesn't pull in the full seed).
 import { describe, it, expect, beforeEach } from 'vitest';
 import { itemKey, getMasterList, App } from '../state.js';
 import { Storage } from '../storage.js';
 
 beforeEach(() => {
   localStorage.clear();
-  // Force ensureList() to re-read from storage on each test.
+  // Reset the in-memory list before each test; seed() sets it explicitly.
   App.list = null;
 });
 
@@ -32,10 +32,10 @@ describe('itemKey', () => {
 });
 
 describe('getMasterList', () => {
-  const seedSheet = list => Storage.saveCachedList(list);
+  const seed = list => { App.list = list; };
 
   it('returns the seeded list annotated with stable keys', () => {
-    seedSheet([
+    seed([
       { item: 'Milk', category: 'Dairy' },
       { item: 'Apples', category: 'Produce' }
     ]);
@@ -48,7 +48,7 @@ describe('getMasterList', () => {
   it('keeps same-named items in different categories as separate rows', () => {
     // Regression for the identity-collision bug: previously both "Salt" rows
     // deduped to one and one silently disappeared.
-    seedSheet([
+    seed([
       { item: 'Salt', category: 'Spices' },
       { item: 'Salt', category: 'Pantry' }
     ]);
@@ -58,7 +58,7 @@ describe('getMasterList', () => {
   });
 
   it('appends custom items not present in the sheet', () => {
-    seedSheet([{ item: 'Milk', category: 'Dairy' }]);
+    seed([{ item: 'Milk', category: 'Dairy' }]);
     Storage.addCustomItem({ item: 'Tofu', category: 'Produce' });
     const master = getMasterList();
     const tofu = master.find(i => i.item === 'Tofu');
@@ -67,7 +67,7 @@ describe('getMasterList', () => {
   });
 
   it('lets a custom item override a sheet item with the same key', () => {
-    seedSheet([{ item: 'Milk', category: 'Dairy', brand: '' }]);
+    seed([{ item: 'Milk', category: 'Dairy', brand: '' }]);
     Storage.addCustomItem({ item: 'Milk', category: 'Dairy', brand: 'Amul' });
     const master = getMasterList();
     const milks = master.filter(i => i.key === 'name:dairy|milk');
@@ -77,7 +77,7 @@ describe('getMasterList', () => {
   });
 
   it('hides items whose key is in deletedItems', () => {
-    seedSheet([
+    seed([
       { item: 'Milk', category: 'Dairy' },
       { item: 'Apples', category: 'Produce' }
     ]);
@@ -87,7 +87,7 @@ describe('getMasterList', () => {
   });
 
   it('treats a renamed (deleted-key + new custom) item as a single entry', () => {
-    seedSheet([{ item: 'Milk', category: 'Dairy' }]);
+    seed([{ item: 'Milk', category: 'Dairy' }]);
     Storage.addDeletedItem('name:dairy|milk');
     Storage.addCustomItem({ item: 'Oat Milk', category: 'Dairy' });
     const master = getMasterList();

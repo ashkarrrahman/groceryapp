@@ -1,5 +1,5 @@
-// App entry point: wires routes, theme, init, background refresh, service worker.
-import { App, ensureList, applyTheme, refreshFromSheet } from './state.js';
+// App entry point: wires routes, theme, init, service worker.
+import { App, ensureList, applyTheme } from './state.js';
 import { setRoutes, render } from './router.js';
 import { Storage } from './storage.js';
 import { Session } from './session.js';
@@ -29,8 +29,8 @@ function init() {
 
   render();
 
-  // Background refresh from the sheet (non-blocking).
-  if (settings.sheetUrl) refreshFromSheet({ toast: false });
+  // One-time cleanup: drop any list cached by the old Google Sheet integration.
+  try { localStorage.removeItem('cachedList'); } catch (e) {}
 
   // Register the service worker.
   if ('serviceWorker' in navigator) {

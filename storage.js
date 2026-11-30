@@ -5,11 +5,8 @@
 // public surface is the exported `Storage` object.
 import { itemKey } from './keys.js';
 
-const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1_FC4DIk8tedSeP8XczQ2gOoFBbh42P6X8h4YdYA8XeI/edit?gid=0#gid=0';
-
 const KEYS = {
   settings: 'settings',
-  cachedList: 'cachedList',
   prefill: 'prefill',
   sessions: 'sessions',
   activeSession: 'activeSession',
@@ -48,16 +45,13 @@ export const Storage = {
   KEYS,
 
   getSettings() {
-    return read(KEYS.settings, { userName: '', sheetUrl: DEFAULT_SHEET_URL, theme: 'purple', lastFetched: null });
+    return read(KEYS.settings, { userName: '', theme: 'purple' });
   },
   saveSettings(settings) {
     const merged = Object.assign(this.getSettings(), settings);
     write(KEYS.settings, merged);
     return merged;
   },
-
-  getCachedList() { return read(KEYS.cachedList, null); },
-  saveCachedList(list) { return write(KEYS.cachedList, list); },
 
   getPrefill() { return read(KEYS.prefill, {}); },
   savePrefill(map) { return write(KEYS.prefill, map); },
@@ -117,12 +111,5 @@ export const Storage = {
   resetCustomisations() {
     remove(KEYS.customItems);
     remove(KEYS.deletedItems);
-  },
-
-  clearCache() {
-    remove(KEYS.cachedList);
-    const s = this.getSettings();
-    s.lastFetched = null;
-    write(KEYS.settings, s);
   }
 };

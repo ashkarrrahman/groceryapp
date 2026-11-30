@@ -32,7 +32,7 @@ function create(list, template) {
       note: '',
       status: STATUS.PENDING
     };
-    // Template (from history) wins, then prefill memory, then sheet defaults.
+    // Template (from history) wins, then prefill memory, then list defaults.
     // Both are keyed by the item's stable identity (category-scoped name / id).
     const key = itemKey(src);
     const tpl = template && template[key];

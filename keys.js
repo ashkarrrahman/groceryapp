@@ -27,9 +27,8 @@ const norm = s => (s || '').toString().toLowerCase().trim();
 
 /**
  * Stable identity key for an item.
- * Prefers an explicit sheet `id` so renamed rows don't resurrect; otherwise
- * falls back to a category-scoped name so same-named items in different
- * categories stay distinct.
+ * Prefers an explicit `id` when present; otherwise falls back to a
+ * category-scoped name so same-named items in different categories stay distinct.
  *
  * @param {{id?: string|number, category?: string, item?: string} | null | undefined} item
  * @returns {string}
