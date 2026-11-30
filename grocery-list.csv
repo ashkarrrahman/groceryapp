@@ -1,130 +1,153 @@
 Category,Item,Default Brand,Default Quantity,Unit
-Core Provisions,Rice,,,kg
-Core Provisions,White raw rice,,,kg
-Core Provisions,Flour,,,kg
-Core Provisions,Rice flour,,,kg
-Core Provisions,Atta flour,,,kg
-Core Provisions,Kadala flour,,,kg
-Core Provisions,Sugar,,,kg
-Other Provisions,Dhal,,,g
-Other Provisions,Kadala dhal,,,g
-Other Provisions,Grams,,,g
-Other Provisions,Kawpea (brown/white),,,g
-Other Provisions,Green grams,,,g
-Other Provisions,Ulundu,,,g
-Other Provisions,Papadam,,,pcs
-Other Provisions,Macaroni,,,g
-Other Provisions,Noodles,,,g
-Other Provisions,Maggie,,,pcs
-Other Provisions,Tea leaves,,,g
-Other Provisions,Biscuits,,,pcs
-Other Provisions,Jaggery,,,g
-Other Provisions,Karupathi,,,g
-Other Provisions,Kithul paani,,,ml
-Other Provisions,Rathi / Anchor flour,,,kg
-Other Provisions,Rava / Sago,,,g
-Other Provisions,Bread crumbs,,,g
-Other Provisions,Yeast,,,g
-Other Provisions,Samaposha,,,g
-Other Provisions,Soya meat,,,g
-Other Provisions,Salt,,,g
-Spices & Masala,Salt powder,,,g
-Spices & Masala,Pepper powder,,,g
-Spices & Masala,Curry powder,,,g
-Spices & Masala,Turmeric,,,g
-Spices & Masala,Cardamom,,,g
-Spices & Masala,Cinnamon,,,g
-Spices & Masala,Cloves,,,g
-Spices & Masala,Mustard powder / paste,,,g
-Spices & Masala,Sesame seeds,,,g
-Spices & Masala,Dhil seeds,,,g
-Spices & Masala,Red chillies,,,g
-Spices & Masala,Chillie pieces,,,g
-Spices & Masala,Maldive fish powder,,,g
-Spices & Masala,Tamarind,,,g
-Spices & Masala,Goraka,,,g
-"Oils, Ghee & Sauces",Coconut oil,,,ml
-"Oils, Ghee & Sauces",Vegetable oil,,,ml
-"Oils, Ghee & Sauces",Olive oil,,,ml
-"Oils, Ghee & Sauces",Ghee,,,g
-"Oils, Ghee & Sauces",Astra,,,g
-"Oils, Ghee & Sauces",Pastry margarine,,,g
-"Oils, Ghee & Sauces",Mayonnaise,,,g
-"Oils, Ghee & Sauces",Soya sauce,,,ml
-"Oils, Ghee & Sauces",Sauce,,,ml
-"Oils, Ghee & Sauces",Coconut milk powder,,,g
-"Meat, Fish & Dairy",Sprats,,,g
-"Meat, Fish & Dairy",Karuvaadu,,,g
-"Meat, Fish & Dairy",Isso,,,g
-"Meat, Fish & Dairy",Beef,,,kg
-"Meat, Fish & Dairy",Chicken,,,kg
-"Meat, Fish & Dairy",Sausages,,,pcs
-"Meat, Fish & Dairy",Fish,,,kg
-"Meat, Fish & Dairy",Salmon,,,g
-"Meat, Fish & Dairy",Eggs,,,pcs
-"Meat, Fish & Dairy",Fresh milk,,,ml
-"Meat, Fish & Dairy",Curd / Yogurt,,,g
-"Meat, Fish & Dairy",Cheese,,,g
-"Meat, Fish & Dairy",Ice cream,,,ml
-Vegetables & Fruit,Onions,,,kg
-Vegetables & Fruit,Potatoes,,,kg
-Vegetables & Fruit,Ginger,,,g
-Vegetables & Fruit,Garlic,,,g
-Vegetables & Fruit,Tomatoes,,,kg
-Vegetables & Fruit,Lime,,,pcs
-Vegetables & Fruit,Chillies,,,g
-Vegetables & Fruit,Coconuts,,,pcs
-Vegetables & Fruit,Dates,,,g
-Vegetables & Fruit,Candied peel,,,g
-Baking Needs,Colouring,,,ml
-Baking Needs,Vanilla essence,,,ml
-Baking Needs,Glycerin,,,ml
-Baking Needs,Gelatin,,,g
-Baking Needs,Jelly,,,g
-Baking Needs,Chocolate powder,,,g
-Baking Needs,Cooking chocolate,,,g
-Baking Needs,China grass,,,g
-Baking Needs,Corn flour,,,g
-Baking Needs,Custard powder,,,g
-Baking Needs,Choco syrup,,,ml
-Baking Needs,Cup cake moulds,,,pcs
-Baking Needs,Chocolate chips,,,g
-Baking Needs,Vermicelles,,,g
-Baking Needs,Baking powder,,,g
-Cleaning,Harpic,,,ml
-Cleaning,Lysol,,,ml
-Cleaning,Surf Excel,,,g
-Cleaning,Glass cleaner,,,ml
-Cleaning,Pynol,,,ml
-Cleaning,Vim soap,,,pcs
-Cleaning,Vim liquid,,,ml
-Cleaning,Dettol,,,ml
-Cleaning,Sunlight powder,,,g
-Cleaning,Sponge,,,pcs
-Cleaning,Scrubs,,,pcs
-Cleaning,Toilet seat sanitizer,,,ml
-Cleaning,Garbage bags,,,pcs
-Toiletries & Household,Shampoo,,,ml
-Toiletries & Household,Hand wash,,,ml
-Toiletries & Household,Baby soap,,,pcs
-Toiletries & Household,Toothbrush,,,pcs
-Toiletries & Household,Toothpaste,,,g
-Toiletries & Household,Cream,,,ml
-Toiletries & Household,Cologne,,,ml
-Toiletries & Household,Deodorant,,,ml
-Toiletries & Household,Body spray,,,ml
-Toiletries & Household,Paper rolls,,,pcs
-Toiletries & Household,Tissue papers,,,pcs
-Toiletries & Household,Lunch sheets,,,pcs
-Toiletries & Household,Match box,,,pcs
-Toiletries & Household,Batteries,,,pcs
-Pharmacy,Panadol,,,pcs
-Pharmacy,Vitamin C,,,pcs
-Pharmacy,Samahan,,,pcs
-Pharmacy,Paspanguwa,,,pcs
-Pharmacy,Asamodaram,,,g
-Pharmacy,Batu thel,,,ml
-Pharmacy,Plasters,,,pcs
-Pharmacy,Pengiri thel,,,ml
-Pharmacy,Peringiram,,,g
-Pharmacy,Natchiram,,,g
+Core Provisions,Rice,,,
+Core Provisions,White raw rice,,,
+Core Provisions,Flour,Prima,,
+Core Provisions,Rice flour,Araliya,,
+Core Provisions,Atta flour,Aashirvaad,,
+Core Provisions,Kadala flour,,,
+Core Provisions,Rava/Sago,,,
+Core Provisions,Bread crumbs,,,
+Core Provisions,Yeast,,,
+Core Provisions,Rathi/Anchor flour,,,
+Core Provisions,Sugar,,,
+Other Provisions,Dhal,,,
+Other Provisions,Kadala dhal,Jumbo,,
+Other Provisions,Grams,,,
+Other Provisions,Kawpea (brown/white),,,
+Other Provisions,Green grams,,,
+Other Provisions,Ulundu,,,
+Other Provisions,Soya meat,Lanka Soy,,
+Other Provisions,Papadam,Elephant,,
+Other Provisions,Macaroni,Milan,,
+Other Provisions,Noodles,Prima,,
+Other Provisions,Maggie,,,
+Other Provisions,Green peas,Mogrills,,
+"Breakfast, Tea & Snacks",Tea leaves,Watawala,,
+"Breakfast, Tea & Snacks",Coffee,Lion,,
+"Breakfast, Tea & Snacks",Milk Powder,Ratthi,,
+"Breakfast, Tea & Snacks",Cornflakes,Kelloggs,,
+"Breakfast, Tea & Snacks",Samaposha,,,
+"Breakfast, Tea & Snacks",Biscuits,Munchee,,
+"Breakfast, Tea & Snacks",Popcorn,,,
+"Breakfast, Tea & Snacks",Milk toffee,Delta,,
+"Breakfast, Tea & Snacks",Jaggery,,,
+"Breakfast, Tea & Snacks",Karupathi,,,
+"Breakfast, Tea & Snacks",Kithul paani,,,
+"Breakfast, Tea & Snacks",Dates,,,
+"Breakfast, Tea & Snacks",Candied peel,,,
+"Breakfast, Tea & Snacks",Apples,,,
+Spices & Masala,Salt,Raigam,,
+Spices & Masala,Salt powder,,,
+Spices & Masala,Pepper powder,,,
+Spices & Masala,Curry powder,Ruhunu,,
+Spices & Masala,Turmeric,Wijaya,,
+Spices & Masala,Cardamom,Green Cave,,
+Spices & Masala,Cinnamon,,,
+Spices & Masala,Cloves,,,
+Spices & Masala,Mustard powder/paste,Edinborough,,
+Spices & Masala,Sesame seeds,,,
+Spices & Masala,Dhil seeds,,,
+Spices & Masala,Fennel seeds,,,
+Spices & Masala,Mace,Green Cave,,
+Spices & Masala,Star anise,Green Cave,,
+Spices & Masala,Fish masala,Spicey,,
+"Chillies, Tamarind & Maldive Fish",Red chillies,,,
+"Chillies, Tamarind & Maldive Fish",Chillie pieces,Catch,,
+"Chillies, Tamarind & Maldive Fish",Tamarind,,,
+"Chillies, Tamarind & Maldive Fish",Goraka,Ruhunu,,
+"Chillies, Tamarind & Maldive Fish",Maldive fish powder,Bathriya,,
+"Oils, Ghee & Sauces",Coconut oil,Mahajana,,
+"Oils, Ghee & Sauces",Vegetable oil,,,
+"Oils, Ghee & Sauces",Olive oil,,,
+"Oils, Ghee & Sauces",Ghee,,,
+"Oils, Ghee & Sauces",Astra,,,
+"Oils, Ghee & Sauces",Pastry margarine,,,
+"Oils, Ghee & Sauces",Mayonnaise,Kist,,
+"Oils, Ghee & Sauces",Soya sauce,Edinborough,,
+"Oils, Ghee & Sauces",Sauce,Edinborough,,
+"Oils, Ghee & Sauces",Coconut milk powder,Maggi,,
+"Oils, Ghee & Sauces",Lime pickle,Rainbows,,
+"Meat, Fish & Dairy",Sprats,,,
+"Meat, Fish & Dairy",Karuvaadu,,,
+"Meat, Fish & Dairy",Isso,,,
+"Meat, Fish & Dairy",Beef,,,
+"Meat, Fish & Dairy",Chicken,,,
+"Meat, Fish & Dairy",Sausages,,,
+"Meat, Fish & Dairy",Fish,,,
+"Meat, Fish & Dairy",Salmon,,,
+"Meat, Fish & Dairy",Eggs,Mahajana,,
+"Meat, Fish & Dairy",Fresh milk,Ambewela,,
+"Meat, Fish & Dairy",Curd/Yogurt,Newdale,,
+"Meat, Fish & Dairy",Cheese,Kotmale,,
+"Meat, Fish & Dairy",Butter,Highland,,
+"Meat, Fish & Dairy",Ice cream,,,
+Vegetables,Onions,,,
+Vegetables,Potatoes,,,
+Vegetables,Ginger,,,
+Vegetables,Garlic,,,
+Vegetables,Tomatoes,,,
+Vegetables,Lime,,,
+Vegetables,Chillies,,,
+Vegetables,Coconuts,,,
+Vegetables,Carrot,,,
+Vegetables,Beetroot,,,
+Vegetables,Winged bean (Dambala),,,
+Vegetables,Mushroom,Sanduni,,
+Vegetables,Gotukola,,,
+Baking Needs,Colouring,,,
+Baking Needs,Vanilla essence,Delmege,,
+Baking Needs,Glycerin,,,
+Baking Needs,Gelatin,,,
+Baking Needs,Jelly,Motha,,
+Baking Needs,Chocolate powder,,,
+Baking Needs,Cooking chocolate,,,
+Baking Needs,China grass,,,
+Baking Needs,Corn flour,,,
+Baking Needs,Custard powder,,,
+Baking Needs,Choco syrup,,,
+Baking Needs,Cup cake moulds,,,
+Baking Needs,Chocolate chips,,,
+Baking Needs,Vermicelles,,,
+Baking Needs,Baking powder,Motha,,
+Cleaning,Harpic,,,
+Cleaning,Lysol,,,
+Cleaning,Surf Excel,,,
+Cleaning,Glass cleaner,My Fresh,,
+Cleaning,Pynol,Rainbow,,
+Cleaning,Vim soap,Vim,,
+Cleaning,Vim liquid,,,
+Cleaning,Dettol,,,
+Cleaning,Sunlight powder,Sunlight,,
+Cleaning,Sponge,Falcon,,
+Cleaning,Scrubs,Falcon,,
+Cleaning,Toilet seat sanitizer,,,
+Cleaning,Garbage bags,,,
+Cleaning,Bleach,Clorox,,
+Toiletries & Personal Care,Shampoo,Kumarika,,
+Toiletries & Personal Care,Hand wash,Dettol,,
+Toiletries & Personal Care,Baby soap,Baby Cheramy,,
+Toiletries & Personal Care,Bath soap,Velvet,,
+Toiletries & Personal Care,Toothbrush,Signal,,
+Toiletries & Personal Care,Toothpaste,Close Up,,
+Toiletries & Personal Care,Cream,Baby Cheramy,,
+Toiletries & Personal Care,Cologne,,,
+Toiletries & Personal Care,Deodorant,,,
+Toiletries & Personal Care,Body spray,,,
+Toiletries & Personal Care,Hair removal cream,Veet,,
+Household & Paper,Paper rolls,Softlux,,
+Household & Paper,Tissue papers,Flora,,
+Household & Paper,Serviettes,Flora,,
+Household & Paper,Lunch sheets,,,
+Household & Paper,Match box,,,
+Household & Paper,Batteries,,,
+Household & Paper,Incense cones,Aroma,,
+Pharmacy,Panadol,,,
+Pharmacy,Vitamin C,,,
+Pharmacy,Samahan,,,
+Pharmacy,Paspanguwa,,,
+Pharmacy,Asamodaram,,,
+Pharmacy,Batu thel,,,
+Pharmacy,Plasters,,,
+Pharmacy,Pengiri thel,,,
+Pharmacy,Peringiram,,,
+Pharmacy,Natchiram,,,

@@ -1,6 +1,6 @@
 // Service worker:
 //  - App shell (HTML/CSS/JS/icons): stale-while-revalidate.
-const CACHE_NAME = 'grocery-v6';
+const CACHE_NAME = 'grocery-v7';
 const STATIC_ASSETS = [
   './',
   './index.html',

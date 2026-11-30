@@ -57,14 +57,17 @@ Installable, offline-capable, no login, no backend.
 - The item list is **built in** — `data.js` exports `DEFAULT_LIST`, the single source
   of items. (The old Google Sheet integration was removed; there is no `sheets.js`,
   no sheet URL in settings, and no network fetch of the list.)
-- To change the list, edit `data.js`. `grocery-list.csv` is a human-readable mirror
-  of the same data kept in sync by hand — update both together.
+- To change the list, edit `data.js`. Each entry is either `'Item name'` or
+  `['Item name', 'Default brand']`. `grocery-list.csv` is a human-readable mirror
+  of the same data — regenerate it from `DEFAULT_LIST` so the two stay in sync.
+- Default brands are seeded from a real Mahajana Super (Kandy) monthly shop.
 
-### Categories (10, each kept to ~5–15 items)
+### Categories (13, each kept to 5–15 items)
 
-`Core Provisions`, `Other Provisions`, `Spices & Masala`, `Oils, Ghee & Sauces`,
-`Meat, Fish & Dairy`, `Vegetables & Fruit`, `Baking Needs`, `Cleaning`,
-`Toiletries & Household`, `Pharmacy`.
+`Core Provisions`, `Other Provisions`, `Breakfast, Tea & Snacks`, `Spices & Masala`,
+`Chillies, Tamarind & Maldive Fish`, `Oils, Ghee & Sauces`, `Meat, Fish & Dairy`,
+`Vegetables`, `Baking Needs`, `Cleaning`, `Toiletries & Personal Care`,
+`Household & Paper`, `Pharmacy`.
 
 Names use Sri Lankan / UK English grocery terms.
 
