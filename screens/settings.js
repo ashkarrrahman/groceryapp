@@ -52,7 +52,7 @@ export function showSettings() {
   screen.appendChild(el('div', { class: 'settings-section', id: 'items-section' }));
   renderItemsSection();
 
-  screen.appendChild(el('div', { class: 'muted', style: 'text-align:center', text: 'My Grocery List · v1.2' }));
+  screen.appendChild(el('div', { class: 'muted', style: 'text-align:center', text: 'My Grocery List · v1.3' }));
 }
 
 function renderItemsSection() {
